@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinobaAI - Fintech Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        
+        function FinobaDashboard() {
+            const [selectedTab, setSelectedTab] = useState('dashboard');
+            const [showModal, setShowModal] = useState(false);
+            const [isProcessing, setIsProcessing] = useState(false);
+            const [orderMessage, setOrderMessage] = useState('');
+            
+            const navigationItems = [
+                { id: 'dashboard', label: 'Ana Panel', icon: '📊', shortLabel: 'Panel' },
+                { id: 'portfolio', label: 'Portföy', icon: '💼', shortLabel: 'Portföy' },
+                { id: 'trading', label: 'İşlemler', icon: '📈', shortLabel: 'İşlem' },
+                { id: 'analysis', label: 'Analiz', icon: '📋', shortLabel: 'Analiz' },
+                { id: 'ai-advisor', label: 'AI Advisor', icon: '🤖', shortLabel: 'AI' }
+            ];
+            
+            const handleBuyOrder = () => {
+                console.log('🔥 AL butonuna tıklandı!');
+                setIsProcessing(true);
+                setOrderMessage('⏳ İşlem gerçekleştiriliyor...');
+                
+                setTimeout(() => {
+                    setIsProcessing(false);
+                    setOrderMessage('✅ Alım emri başarıyla gerçekleştirildi!');
+                    setTimeout(() => setOrderMessage(''), 3000);
+                }, 1500);
+            };
+            
+            const handleSellOrder = () => {
+                console.log('🔥 SAT butonuna tıklandı!');
+                setIsProcessing(true);
+                setOrderMessage('⏳ İşlem gerçekleştiriliyor...');
+                
+                setTimeout(() => {
+                    setIsProcessing(false);
+                    setOrderMessage('✅ Satım emri başarıyla gerçekleştirildi!');
+                    setTimeout(() => setOrderMessage(''), 3000);
+                }, 1500);
+            };
+            
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+                    {/* Header */}
+                    <header className="bg-black/30 backdrop-blur-xl border-b border-white/10 sticky top-0 z-40">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="flex justify-between items-center py-4">
+                                <div className="flex items-center space-x-3">
+                                    <div className="w-10 h-10 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-xl flex items-center justify-center">
+                                        <span className="text-white font-bold text-lg">F</span>
+                                    </div>
+                                    <h1 className="text-2xl font-bold text-white">FinobaAI</h1>
+                                </div>
+                                
+                                {/* Desktop Navigation */}
+                                <nav className="hidden lg:flex space-x-1">
+                                    {navigationItems.map((item) => (
+                                        <button
+                                            key={item.id}
+                                            onClick={() => setSelectedTab(item.id)}
+                                            className={`px-4 py-2 rounded-lg transition-all duration-300 ${
+                                                selectedTab === item.id
+                                                    ? 'bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 border border-emerald-500/30 text-white'
+                                                    : 'text-gray-300 hover:bg-white/5 hover:text-white'
+                                            }`}
+                                        >
+                                            <span className="mr-2">{item.icon}</span>
+                                            {item.label}
+                                        </button>
+                                    ))}
+                                </nav>
+                            </div>
+                        </div>
+                    </header>
+                    
+                    {/* Main Content */}
+                    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                        {selectedTab === 'portfolio' && (
+                            <div className="space-y-8">
+                                <div className="flex justify-between items-center">
+                                    <div>
+                                        <h2 className="text-4xl font-black text-white mb-2">💼 Portföy Yönetimi</h2>
+                                        <p className="text-gray-300">AI destekli portföy analizi ve optimizasyon</p>
+                                    </div>
+                                    <div className="flex space-x-3">
+                                        <button 
+                                            onClick={() => {
+                                                console.log('🔥 Yeni Yatırım butonuna tıklandı!');
+                                                setShowModal(true);
+                                            }}
+                                            className="bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-600 hover:to-cyan-600 text-white px-6 py-3 rounded-xl font-semibold shadow-lg transition-all"
+                                        >
+                                            + Yeni Yatırım
+                                        </button>
+                                        <button 
+                                            onClick={() => console.log('🤖 AI Analiz butonuna tıklandı!')}
+                                            className="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-xl font-semibold shadow-lg transition-all"
+                                        >
+                                            🤖 AI Analiz
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div className="bg-black/30 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
+                                    <h3 className="text-xl font-bold text-white mb-4">Portföy Özeti</h3>
+                                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                        <div className="text-center">
+                                            <div className="text-3xl font-bold text-emerald-400">₺187,430</div>
+                                            <div className="text-gray-300">Toplam Değer</div>
+                                        </div>
+                                        <div className="text-center">
+                                            <div className="text-3xl font-bold text-green-400">+₺22,430</div>
+                                            <div className="text-gray-300">Günlük Kazanç</div>
+                                        </div>
+                                        <div className="text-center">
+                                            <div className="text-3xl font-bold text-cyan-400">%13.6</div>
+                                            <div className="text-gray-300">Toplam Getiri</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+                        
+                        {selectedTab === 'trading' && (
+                            <div className="space-y-8">
+                                <div>
+                                    <h2 className="text-4xl font-black text-white mb-2">📈 İşlemler</h2>
+                                    <p className="text-gray-300">Hızlı ve güvenli işlem yapın</p>
+                                </div>
+                                
+                                <div className="bg-black/30 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
+                                    <h3 className="text-xl font-bold text-white mb-6">Hızlı İşlem</h3>
+                                    
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                                        <div>
+                                            <label className="block text-gray-300 text-sm font-medium mb-2">Hisse Senedi</label>
+                                            <select className="w-full bg-black/20 border border-white/10 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500">
+                                                <option value="THYAO">THYAO - Türk Hava Yolları</option>
+                                                <option value="GARAN">GARAN - Garanti BBVA</option>
+                                                <option value="ASELS">ASELS - Aselsan</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label className="block text-gray-300 text-sm font-medium mb-2">Miktar</label>
+                                            <input 
+                                                type="number" 
+                                                placeholder="Adet"
+                                                className="w-full bg-black/20 border border-white/10 rounded-lg px-3 py-2 text-white placeholder-gray-400 focus:outline-none focus:border-emerald-500"
+                                            />
+                                        </div>
+                                    </div>
+                                    
+                                    <div className="flex space-x-4">
+                                        <button 
+                                            onClick={handleBuyOrder}
+                                            disabled={isProcessing}
+                                            className="flex-1 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 disabled:opacity-50 text-white py-3 rounded-xl font-semibold transition-all flex items-center justify-center"
+                                        >
+                                            {isProcessing ? '⏳' : '🛒'} AL
+                                        </button>
+                                        <button 
+                                            onClick={handleSellOrder}
+                                            disabled={isProcessing}
+                                            className="flex-1 bg-gradient-to-r from-red-500 to-pink-600 hover:from-red-600 hover:to-pink-700 disabled:opacity-50 text-white py-3 rounded-xl font-semibold transition-all flex items-center justify-center"
+                                        >
+                                            {isProcessing ? '⏳' : '📉'} SAT
+                                        </button>
+                                    </div>
+                                    
+                                    {orderMessage && (
+                                        <div className="mt-4 text-center">
+                                            <span className={orderMessage.includes('✅') ? 'text-green-400' : orderMessage.includes('⏳') ? 'text-yellow-400' : 'text-red-400'}>
+                                                {orderMessage}
+                                            </span>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        )}
+                        
+                        {selectedTab === 'dashboard' && (
+                            <div className="space-y-8">
+                                <div>
+                                    <h2 className="text-4xl font-black text-white mb-2">📊 Ana Panel</h2>
+                                    <p className="text-gray-300">Finansal durumunuzun genel görünümü</p>
+                                </div>
+                                
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                                    <div className="bg-gradient-to-br from-emerald-500/10 to-teal-500/10 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
+                                        <div className="flex items-center justify-between">
+                                            <div>
+                                                <p className="text-gray-300 text-sm font-medium mb-1">Toplam Portföy</p>
+                                                <p className="text-white text-2xl font-black">₺187.4K</p>
+                                                <p className="text-green-400 text-sm font-semibold">+5.2%</p>
+                                            </div>
+                                            <div className="w-12 h-12 bg-emerald-500/20 rounded-full flex items-center justify-center">
+                                                <span className="text-emerald-400 text-xl">💰</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div className="bg-gradient-to-br from-blue-500/10 to-cyan-500/10 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
+                                        <div className="flex items-center justify-between">
+                                            <div>
+                                                <p className="text-gray-300 text-sm font-medium mb-1">Günlük P&L</p>
+                                                <p className="text-white text-2xl font-black">₺3.25K</p>
+                                                <p className="text-green-400 text-sm font-semibold">+1.7%</p>
+                                            </div>
+                                            <div className="w-12 h-12 bg-blue-500/20 rounded-full flex items-center justify-center">
+                                                <span className="text-blue-400 text-xl">📈</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div className="bg-gradient-to-br from-purple-500/10 to-pink-500/10 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
+                                        <div className="flex items-center justify-between">
+                                            <div>
+                                                <p className="text-gray-300 text-sm font-medium mb-1">AI Skoru</p>
+                                                <p className="text-white text-2xl font-black">92/100</p>
+                                                <p className="text-purple-400 text-sm font-semibold">Mükemmel</p>
+                                            </div>
+                                            <div className="w-12 h-12 bg-purple-500/20 rounded-full flex items-center justify-center">
+                                                <span className="text-purple-400 text-xl">🤖</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div className="bg-gradient-to-br from-orange-500/10 to-red-500/10 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
+                                        <div className="flex items-center justify-between">
+                                            <div>
+                                                <p className="text-gray-300 text-sm font-medium mb-1">Risk Seviyesi</p>
+                                                <p className="text-white text-2xl font-black">7.2</p>
+                                                <p className="text-orange-400 text-sm font-semibold">Orta</p>
+                                            </div>
+                                            <div className="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center">
+                                                <span className="text-orange-400 text-xl">⚡</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+                        
+                        {selectedTab === 'analysis' && (
+                            <div className="space-y-8">
+                                <div>
+                                    <h2 className="text-4xl font-black text-white mb-2">📋 Analiz</h2>
+                                    <p className="text-gray-300">Derinlemesine piyasa analizi</p>
+                                </div>
+                                
+                                <div className="bg-black/30 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
+                                    <h3 className="text-xl font-bold text-white mb-4">Piyasa Analizi</h3>
+                                    <p className="text-gray-300">AI destekli analiz araçları yakında...</p>
+                                </div>
+                            </div>
+                        )}
+                        
+                        {selectedTab === 'ai-advisor' && (
+                            <div className="space-y-8">
+                                <div>
+                                    <h2 className="text-4xl font-black text-white mb-2">🤖 AI Advisor</h2>
+                                    <p className="text-gray-300">Yapay zeka destekli finansal danışman</p>
+                                </div>
+                                
+                                <div className="bg-black/30 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
+                                    <h3 className="text-xl font-bold text-white mb-4">AI Chat</h3>
+                                    <p className="text-gray-300">AI danışmanınızla sohbet edin...</p>
+                                </div>
+                            </div>
+                        )}
+                    </main>
+                    
+                    {/* Investment Modal */}
+                    {showModal && (
+                        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50">
+                            <div className="bg-slate-900 border border-white/10 rounded-2xl p-6 w-full max-w-md mx-4">
+                                <div className="flex justify-between items-center mb-6">
+                                    <h3 className="text-xl font-bold text-white">💎 Yeni Yatırım Ekle</h3>
+                                    <button 
+                                        onClick={() => setShowModal(false)}
+                                        className="text-gray-400 hover:text-white text-2xl"
+                                    >
+                                        ×
+                                    </button>
+                                </div>
+                                
+                                <div className="space-y-4">
+                                    <div>
+                                        <label className="block text-gray-300 text-sm font-medium mb-2">Hisse Senedi</label>
+                                        <select className="w-full bg-black/20 border border-white/10 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500">
+                                            <option value="">Hisse seçin...</option>
+                                            <option value="ASELS">ASELS - Aselsan</option>
+                                            <option value="KCHOL">KCHOL - Koç Holding</option>
+                                            <option value="TUPRS">TUPRS - Tüpraş</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div>
+                                        <label className="block text-gray-300 text-sm font-medium mb-2">Miktar</label>
+                                        <input 
+                                            type="number" 
+                                            placeholder="Adet"
+                                            className="w-full bg-black/20 border border-white/10 rounded-lg px-3 py-2 text-white placeholder-gray-400 focus:outline-none focus:border-emerald-500"
+                                        />
+                                    </div>
+                                    
+                                    <div>
+                                        <label className="block text-gray-300 text-sm font-medium mb-2">Alış Fiyatı</label>
+                                        <input 
+                                            type="number" 
+                                            step="0.01"
+                                            placeholder="₺"
+                                            className="w-full bg-black/20 border border-white/10 rounded-lg px-3 py-2 text-white placeholder-gray-400 focus:outline-none focus:border-emerald-500"
+                                        />
+                                    </div>
+                                </div>
+                                
+                                <div className="flex space-x-3 mt-6">
+                                    <button 
+                                        onClick={() => setShowModal(false)}
+                                        className="flex-1 bg-gray-600 hover:bg-gray-700 text-white py-2 rounded-lg font-medium transition-all"
+                                    >
+                                        İptal
+                                    </button>
+                                    <button 
+                                        onClick={() => {
+                                            console.log('🔥 Yatırım ekleme butonuna tıklandı!');
+                                            setShowModal(false);
+                                        }}
+                                        className="flex-1 bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-600 hover:to-cyan-600 text-white py-2 rounded-lg font-medium transition-all"
+                                    >
+                                        Ekle
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            );
+        }
+        
+        ReactDOM.render(<FinobaDashboard />, document.getElementById('root'));
+    </script>
+</body>
+</html>
